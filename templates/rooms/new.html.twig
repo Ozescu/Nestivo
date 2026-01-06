@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel hébergement{% endblock %}
+
+{% block body %}
+<section class="panel">
+    <header class="panel__header">
+        <div>
+            <p class="eyebrow">Administration</p>
+            <h1>Ajouter un hôtel ou un appartement</h1>
+            <p class="muted">Ces offres seront visibles sans recherche par les clients connectés.</p>
+        </div>
+    </header>
+
+    <form method="post" class="form-grid" enctype="multipart/form-data">
+        <div class="form-field">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" value="{{ room.name }}" required>
+        </div>
+
+        <div class="form-field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" required>{{ room.description }}</textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label for="city">Ville</label>
+                <input type="text" id="city" name="city" value="{{ room.city }}" placeholder="Ex. Casablanca" required>
+            </div>
+            <div class="form-field">
+                <label for="type">Type</label>
+                <select id="type" name="type">
+                    <option value="Maison" {% if room.type == 'Maison' %}selected{% endif %}>Maison</option>
+                    <option value="Appartement" {% if room.type == 'Appartement' %}selected{% endif %}>Appartement</option>
+                    <option value="Hôtel" {% if room.type == 'Hôtel' %}selected{% endif %}>Hôtel</option>
+                    <option value="Villa" {% if room.type == 'Villa' %}selected{% endif %}>Villa</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="image">Image (JPG, PNG, WebP, GIF - max 5MB)</label>
+                <input type="file" id="image" name="image" accept="image/*">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label for="price">Tarif par nuit (DH)</label>
+                <input type="number" min="1" step="0.01" id="price" name="price" value="{{ room.price }}" required>
+            </div>
+            <div class="form-field">
+                <label for="capacity">Capacité (personnes)</label>
+                <input type="number" min="1" id="capacity" name="capacity" value="{{ room.capacity }}" required>
+            </div>
+            <div class="form-field">
+                <label for="status">Statut</label>
+                <select id="status" name="status">
+                    <option value="available" {% if room.status == 'available' %}selected{% endif %}>Disponible</option>
+                    <option value="unavailable" {% if room.status == 'unavailable' %}selected{% endif %}>Indisponible</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn ghost" href="{{ path('rooms_list') }}">Annuler</a>
+            <button type="submit" class="btn">Publier</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

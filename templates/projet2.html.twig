@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nestivo| Online Website</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+    <nav id="navBar" class="navbar-white">
+        <img src="{{ asset('Projet/images/logo2.png') }}" class="logo">
+    <ul class="nav-links"> 
+       <li><a href="{{ path('app_home') }}" class="active" >Exclusives</a></li> 
+       <li><a href="#" class="active">Recommended Places</a></li> 
+       <li><a href="{{ path('app_hotel_detail', {'id': 1}) }}" target="_blank">Online Packages</a></li>
+    </ul>
+
+    <a href="#" class="register_btn">Register Now</a>
+    </nav>
+    
+    <div class="container">
+        <div class="list-container">
+            <div class="left-col">
+                <p> 100+ Options</p>
+                <h1>Recommended Places In {{ ville|default('San Francisco') }}</h1>
+                
+                {% for hotel in hotels %}
+                <div class="house"> 
+                    <div class="house-img" >
+                        <img src="{{ asset('images/' ~ hotel.image) }}">
+                    </div>
+                <div class="house-info">
+                    <p>Private Villa in {{ hotel.ville }}</p>
+                    <h3>{{ hotel.nom }}</h3>
+                    <p>{{ hotel.chambres }} Bedroom / {{ hotel.sallesBain }} Bathroom / Wifi / Kitchen</p>
+                    <div class="house-price">
+                        <p>{{ hotel.personnes }} Guest</p>
+                        <h4> {{ hotel.prix }} DH per Day</h4>
+                    </div>
+                    <a href="{{ path('app_hotel_detail', {'id': hotel.id}) }}" class="cta-btn" style="display: inline-block; margin-top: 10px;">Book Now</a>
+                </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- ... le reste de votre HTML ... -->
+            
+        </div>
+    </div>
+</body>
+</html>

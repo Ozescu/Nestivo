@@ -1,0 +1,414 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "poppins", sans-serif;
+
+}
+
+
+.header{
+    min-height: 100vh;
+    width:100%; 
+    background-image: linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),url(images/banner.png);
+    background-position: center;
+    background-size: cover;
+    margin-bottom: 60px;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+
+}
+.logo{
+    width: 90px;
+    cursor: pointer;
+    align-items:start; 
+    border-radius: 19%;
+}
+
+.nav-links li {
+    list-style: none;
+    display: inline-block;
+    margin: 10px 30px;
+}
+.nav-links li a{
+    text-decoration:none;
+    color: #fff;
+
+}
+
+.register_btn {
+    background:#fff;
+    color : #000;
+    padding: 8px 20px;
+    border-radius:20px;
+    text-decoration:none;
+    font-size:14px; 
+}
+.container{
+    padding: 0 7%;
+}
+.sub-title{
+    padding: 0 7%;
+}
+.header h1{
+    font-size: 4vw;
+    font-weight:500;
+    color:#fff;
+    text-align:center;
+    padding-top:22%;
+}
+.search-bar{
+    background:#fff;
+    width : 70%;
+    margin: 30px auto;
+    padding : 6px 10px 6px 30px;
+    border-radius: 50px;
+}
+.search-bar form{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.search-bar form input{
+    display: block;
+    border:0;
+    outline: none;
+    background: transparent;
+    margin-top:7px ;
+}
+.search-bar form button{
+    background: #ff5361;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 0;
+    outline:none;
+    cursor: pointer;
+}
+.search-bar form button img{
+    width: 15px;
+    margin-top:7px ;
+}
+.location-input{
+    flex: 1; 
+}
+.search-bar form label{
+    font-weight: 600;
+}
+
+
+
+
+.sub-title{
+    margin:50px 0 20px;
+    font-size: 2.2vw;
+    font-weight: 500;
+    color: #333;
+}
+.exclusives{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-gap: 30px;
+    padding: 60px;
+}
+.exclusives div img{
+    width: 100%;
+    border-radius: 10px;
+}
+.exclusives div{
+    position:relative;
+}
+.exclusives div span{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    color: #fff;
+}
+
+
+
+.trending{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-gap: 30px;
+    margin-bottom: 30px;
+}
+.trending div img{
+    width:60%;
+    border-radius: 10px;
+    position:static;
+
+}
+.trending h3{
+    font-weight: 600;
+    margin-top: 10px;
+    text-align:start;
+}
+
+
+
+.cta{
+    margin: 80px 0;
+    background-image: linear-gradient(to right,#3f2321, transparent), url(images/banner-2.png);
+    background-size: cover;
+    background-position: center;
+    border-radius: 40px;
+    padding: 5%;
+    color: #fff;
+}
+.cta h3{
+    font-size: 4vw;
+    line-height:5.3vw ;
+    font-weight: 500;
+}
+.cta p{
+    font-size: 10px;
+    margin: 10px 0;
+    margin-bottom: 30PX;
+}
+.cta-btn{
+    background: #ff5361;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+
+
+.stories{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-gap: 30px;
+    margin-bottom: 30px;
+}
+.stories div img{
+    width:100%;
+    border-radius: 10px;
+    
+}
+.stories p{
+    font-weight: 600;
+    margin-top: 10px;
+    text-align:start;
+    position: absolute;
+    width: 80%;
+}
+.start-btn{
+    text-decoration: none;
+    background: #ff5361;
+    color: #fff;
+    width: 80%;
+    max-width: 350px;
+    display: block;
+    text-align: center;
+    margin: 60px auto;
+    padding: 15px;
+    border-radius:30px;
+    font-size: 20px;
+}
+
+
+
+.about-msg{
+    text-align:center;
+    margin:80px 0;
+    color: #333;
+    font-size: 17px;
+}
+
+.about-msg h2{
+    font-size:28px;
+    margin-bottom: 30px;
+    font-weight:500;
+}
+
+.footer{
+    margin:80px 0 10px;
+    text-align:center;
+}
+.footer a {
+    text-decoration:none;
+    color:#999;
+    font-size: 22px;
+    margin: 0 10px;
+}
+.footer hr{
+    background: #999;
+    height:1px;
+    width: 100%;
+    border:0;
+    margin: 20px 0;
+}
+.footer p{
+    padding-bottom:15px;
+}
+.active{
+    position:relative;
+}
+.active::after{
+    content:'';
+    background:#fff;
+    width:25px;
+    height: 2px;
+    position: absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom : -12px;
+    border-radius:2px;
+}
+
+nav .fa-bars{
+    display:none;
+}
+
+ 
+
+.navbar-white{
+    background:#fff;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+.navbar-white .nav-links li a{
+    color:#000;
+}
+.navbar-white .register_btn{
+    background: #ff5361;
+    color:#fff;
+}
+nav.navbar-white .fa-bars{
+    color:#000;
+}
+.navbar-white .active::after{
+    background:#ff5361;
+}
+.list-container{
+    margin-top:50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.left-col{
+    flex-basis: 70%;
+}
+.right-col{
+    flex-basis:25;
+}
+.left-col h1{
+    color:#333;
+    font-weight:600;
+    margin-bottom: 30px;
+}
+.house{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 30px 0;
+    border-top: 1px solid #ccc;
+}
+.house-img{
+    flex-basis: 40%;
+}
+.house-info{
+    flex-basis: 55%;
+   color: #555;
+}
+.house-img img{
+    width:100%;
+    border-radius: 12px;
+}
+.house-info h3{
+    font-weight: 600;
+    color: #333;
+    font-size: 22px;
+    margin:4px 0;
+}
+.house-price{
+    text-align:right;
+}
+.house-price h4{
+     font-size: 20px;
+}
+
+
+
+.sidebar{
+    border: 1px solid #999;
+    padding: 20px 30px;
+    margin-top: 30px;
+}
+.sidebar h2{
+    font-weight: 500;
+    
+}
+.sidebar h3{
+    font-weight: 500;
+    margin: 20px 0 10px;
+   
+}
+.filter{
+    display: flex;
+    align-items: center;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+
+
+.house-detail{
+    padding: 0 12%;
+    
+}
+.house-title{
+    margin-top: 50px;
+    margin-left: 9%;
+}
+.house-title h1{
+    font-weight:600;
+}
+.house-title .row{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 10px 0;
+}
+.house-title span{
+    margin: 0 20px;
+}
+.gallery{
+    display: grid;
+    margin:-6% ;
+    padding: 9%;
+    grid-gap: 10px;
+    grid-template-areas:'first first . .' 'first first . .' ;
+}
+.gallery div img{
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+}
+.gallery-img{
+    grid-area: first;
+    
+}
+.small h2{
+    font-weight:500 ;
+}
+.small{
+    text-align:justify;
+    font-size: 22px;
+    margin-left: 9%;
+}
+.iid {
+    text-align: right;
+    margin:40px;
+}
+

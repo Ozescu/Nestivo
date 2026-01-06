@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ room.name }} - ProjetBooking{% endblock %}
+
+{% block body %}
+<section class="detail">
+	<div class="detail__main">
+		<div class="card__media card__media--large" style="background-image: url('{{ room.imagePath ? asset('images/' ~ room.imagePath) : 'https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?auto=format&fit=crop&w=1400&q=80' }}');"></div>
+		
+		<div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 24px;">
+			<p class="eyebrow">{{ room.type|default('Propriété') }} • {{ room.city ? room.city|title : 'Localité' }}</p>
+			<h1 style="margin: 8px 0 16px; font-size: 2rem;">{{ room.name }}</h1>
+			<div style="display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+				<div>
+					<p class="muted" style="margin: 0 0 4px;">Capacité</p>
+					<p style="margin: 0; font-weight: 600;">👥 {{ room.capacity }} personne{{ room.capacity > 1 ? 's' : '' }}</p>
+				</div>
+				<div>
+					<p class="muted" style="margin: 0 0 4px;">Créé le</p>
+					<p style="margin: 0; font-weight: 600;">{{ room.createdAT ? room.createdAT|date('d/m/Y') : '—' }}</p>
+				</div>
+			</div>
+			<hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;">
+			<h2 style="margin: 0 0 12px; font-size: 1.3rem;">À propos</h2>
+			<p style="line-height: 1.8; color: var(--text); margin: 0;">{{ room.description }}</p>
+		</div>
+	</div>
+
+	<aside class="detail__side">
+		<div class="summary">
+			<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px;">
+				<span class="price">{{ room.price|number_format(0, ',', ' ') }} DH</span>
+				<span class="muted" style="font-size: 0.9rem;">par nuit</span>
+			</div>
+			
+			{% if is_granted('ROLE_USER') %}
+				<a class="btn btn--accent" href="{{ path('reservation_new', {'roomId': room.id}) }}" style="width: 100%; justify-content: center; margin-bottom: 12px;">Réserver maintenant</a>
+				<a class="btn ghost" href="{{ path('reservation_new', {'roomId': room.id}) }}" style="width: 100%; justify-content: center;">Voir disponibilités</a>
+			{% else %}
+				<a class="btn" href="{{ path('app_login') }}" style="width: 100%; justify-content: center;">Se connecter pour réserver</a>
+			{% endif %}
+			
+			<hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;">
+			
+			<p style="margin: 0 0 4px; color: var(--muted); font-size: 0.85rem;">DÉTAILS</p>
+			<div style="display: grid; gap: 12px; margin-top: 12px;">
+				<div style="padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+					<p style="margin: 0 0 4px; color: var(--muted); font-size: 0.9rem;">Type de propriété</p>
+					<p style="margin: 0; font-weight: 600;">{{ room.type|default('Propriété') }}</p>
+				</div>
+				<div style="padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+					<p style="margin: 0 0 4px; color: var(--muted); font-size: 0.9rem;">Localité</p>
+					<p style="margin: 0; font-weight: 600;">{{ room.city ? room.city|title : 'Non spécifiée' }}</p>
+				</div>
+				<div>
+					<p style="margin: 0 0 4px; color: var(--muted); font-size: 0.9rem;">Statut</p>
+					<p style="margin: 0; font-weight: 600; color: {% if room.status == 'available' %}#27AE60{% else %}#E74C3C{% endif %};">
+						{{ room.status == 'available' ? '✓ Disponible' : '✗ Indisponible' }}
+					</p>
+				</div>
+			</div>
+		</div>
+	</aside>
+</section>
+{% endblock %}

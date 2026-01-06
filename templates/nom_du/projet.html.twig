@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nestivo| Online Website</title>
+    <link rel="stylesheet" href="{{ asset('Projet/css/Projeet.css') }}">
+</head>
+<body>
+   <div class="header">
+    <nav id="navBar" class="navbar-white">
+        <img src="{{ asset('Projet/images/logo2.png') }}" class="logo">
+    <ul class="nav-links"> 
+       <li><a href="#target-paragrap" class="active" >Exclusives</a></li> 
+       <li><a href="#trending2" class="active">Trending Destinations</a></li> 
+       <li><a href="#sub" class="active">Travelers Stories</a></li>
+    </ul>
+
+    <!-- FORMULAIRE DE RECHERCHE MODIFIÉ -->
+    <form action="{{ path('app_hotels_ville') }}" method="GET" style="display: inline;">
+        <input type="text" name="ville" placeholder="Rechercher une ville..." style="padding: 8px; border-radius: 20px; border: 1px solid #ccc;">
+        <button type="submit" style="background: #ff5361; color: white; border: none; padding: 8px 20px; border-radius: 20px; cursor: pointer;">Rechercher</button>
+    </form>
+    
+    <a href="#" class="register_btn">Register Now</a>
+    </nav>
+        <div class="container">
+            <h1>Find Your Next Stay</h1>
+            <div class="search-bar"> 
+                <!-- FORMULAIRE DE RECHERCHE PRINCIPAL -->
+                <form action="{{ path('app_hotels_ville') }}" method="GET">
+                    <div class="location-input">
+                        <label>Location</label>
+                        <input type="text" name="ville" placeholder="where are you going?">
+                    </div>
+                    <div>
+                        <label>Check in</label>
+                        <input type="text" placeholder="Add Date">
+                    </div>
+                    <div>
+                        <label>Check out</label>
+                        <input type="text" placeholder="Add Date">
+                    </div>
+                    <div>
+                        <label>Guest</label>
+                        <input type="text" placeholder="Add Guest">
+                    </div>
+                    <button type="submit"><p>Search</p></button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ... le reste de votre HTML reste inchangé ... -->
+    
+</body>
+</html>

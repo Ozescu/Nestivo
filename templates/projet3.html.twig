@@ -1,0 +1,14 @@
+<!-- ... votre HTML existant ... -->
+
+<div class="small">
+    <h2>Entire rental unit hosted by Mohammed</h2>
+    <p>2 Guest / 2 Beds / 1 Bathroom</p>
+    <h4 class="iid">3999 DH / per Day</h4>
+    
+    <!-- AJOUTEZ CE BOUTON -->
+    <a href="{{ path('app_reservation', {'id': hotel.id}) }}" class="cta-btn" style="display: inline-block; margin-top: 20px;">
+        Book Now
+    </a>
+</div>
+
+<!-- ... le reste de votre HTML ... -->

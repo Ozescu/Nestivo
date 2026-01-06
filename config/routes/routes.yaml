@@ -1,0 +1,4 @@
+# Root should serve the landing page that lists bookable rooms
+app_home:
+    path: /
+    controller: App\Controller\LandingpageController::index

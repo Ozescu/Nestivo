@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réservations{% endblock %}
+
+{% block body %}
+<section class="panel">
+    <header class="panel__header">
+        <div>
+            <p class="eyebrow">Mon compte</p>
+            <h1>Mes réservations</h1>
+            <p class="muted">Suivi de vos séjours en attente de confirmation ou confirmés.</p>
+        </div>
+    </header>
+
+    {% if reservations|length > 0 %}
+        <div class="reservation-list">
+            {% for reservation in reservations %}
+                <article class="reservation-card">
+                    <header class="reservation-card__header">
+                        <div>
+                            <h3>{{ reservation.room.name }}</h3>
+                            <p class="muted">{{ reservation.room.city|title }}</p>
+                        </div>
+                        <span class="pill pill--{{ reservation.status == 'confirmed' ? 'success' : (reservation.status == 'cancelled' ? 'error' : 'warning') }}">
+                            {{ reservation.status == 'confirmed' ? 'Confirmée' : (reservation.status == 'cancelled' ? 'Annulée' : 'En attente') }}
+                        </span>
+                    </header>
+
+                    <div class="reservation-card__details">
+                        <div class="detail-row">
+                            <p class="muted">Arrivée</p>
+                            <p>{{ reservation.startDate|date('d/m/Y') }}</p>
+                        </div>
+                        <div class="detail-row">
+                            <p class="muted">Départ</p>
+                            <p>{{ reservation.endDate|date('d/m/Y') }}</p>
+                        </div>
+                        <div class="detail-row">
+                            <p class="muted">Total</p>
+                            <p class="price">{{ reservation.totalPrice }} DH</p>
+                        </div>
+                    </div>
+
+                    <footer class="reservation-card__footer">
+                        <a class="btn ghost" href="{{ path('rooms_show', {'id': reservation.room.id}) }}">Voir la chambre</a>
+                        {% if reservation.status != 'cancelled' %}
+                            <form method="post" action="{{ path('reservation_cancel', {'id': reservation.id}) }}" style="display:inline;">
+                                <button type="submit" class="btn btn--outline" onclick="return confirm('Annuler cette réservation ?')">Annuler</button>
+                            </form>
+                        {% endif %}
+                    </footer>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p class="muted">Vous n'avez pas encore de réservations.</p>
+            <a class="btn btn--accent" href="{{ path('rooms_list') }}">Commencer à réserver</a>
+        </div>
+    {% endif %}
+</section>
+
+<style>
+    .reservation-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .reservation-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .reservation-card__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .reservation-card__header h3 {
+        margin: 4px 0;
+    }
+
+    .reservation-card__details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
+    }
+
+    .detail-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .detail-row p {
+        margin: 0;
+    }
+
+    .reservation-card__footer {
+        display: flex;
+        gap: 10px;
+    }
+
+    .pill--success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .pill--error {
+        background: #fee2e2;
+        color: #7f1d1d;
+    }
+
+    .pill--warning {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .btn--outline {
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 32px 16px;
+    }
+</style>
+{% endblock %}

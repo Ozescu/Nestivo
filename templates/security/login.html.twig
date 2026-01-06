@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<section class="panel auth">
+    <header class="panel__header">
+        <div>
+            <p class="eyebrow">Accès sécurisé</p>
+            <h1>Se connecter</h1>
+            <p class="muted">Les administrateurs ajoutent les offres. Les clients peuvent réserver.</p>
+        </div>
+    </header>
+
+    <form method="post" class="form-grid">
+        {% if error %}
+            <div class="flash flash-error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        <div class="form-field">
+            <label for="inputEmail">Email</label>
+            <input type="email" value="{{ last_username }}" name="email" id="inputEmail" autocomplete="email" required autofocus>
+        </div>
+
+        <div class="form-field">
+            <label for="inputPassword">Mot de passe</label>
+            <input type="password" name="password" id="inputPassword" autocomplete="current-password" required>
+        </div>
+
+        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+        <div class="form-row">
+            <label class="checkbox">
+                <input type="checkbox" name="_remember_me"> Se souvenir de moi
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button class="btn" type="submit">Connexion</button>
+            {% if app.user %}
+                <a class="btn ghost" href="{{ path('app_logout') }}">Se déconnecter</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

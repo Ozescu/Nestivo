@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ProjetBooking - Réservez vos meilleures vacances{% endblock %}
+
+{% block body %}
+    <section class="hero hero--modern">
+        <div class="hero__content">
+            <h1>Bienvenue sur ProjetBooking</h1>
+            <p style="font-size: 1.1rem; color: #e5e7eb; margin-bottom: 24px;">Découvrez les plus belles propriétés et réservez votre prochaine destination en toute confiance.</p>
+
+            <div class="hero__actions">
+                <a class="btn btn--accent" href="{{ path('rooms_list') }}">Explorez les propriétés</a>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a class="btn" href="{{ path('rooms_new') }}">Ajouter une propriété</a>
+                {% elseif not app.user %}
+                    <a class="btn" href="{{ path('app_register') }}">S'inscrire gratuitement</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <header class="section__header">
+            <div>
+                <p class="eyebrow">Explorer</p>
+                <h2 style="margin: 0; font-size: 1.8rem;">Propriétés populaires</h2>
+                <p class="muted" style="margin-top: 8px;">Les propriétés les plus récemment ajoutées à notre plateforme</p>
+            </div>
+        </header>
+        
+        {% if cities|length > 0 %}
+            <div class="chips-inline" style="margin-bottom: 32px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <span class="pill pill--soft" style="background: transparent; border-color: transparent; color: var(--text); font-weight: 600;">Filtrer par localité:</span>
+                {% for city in cities %}
+                    <a class="pill" href="{{ path('rooms_list', {'city': city}) }}">{{ city|title }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="grid grid--modern">
+            {% for room in rooms %}
+                <article class="card card--modern">
+                    <div class="card__media" style="background-image: url('{{ room.imagePath ? asset('images/' ~ room.imagePath) : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80' }}');"></div>
+                    <div class="card__body">
+                        <p class="eyebrow">{{ room.type|default('Propriété') }} • {{ room.city ? room.city|title : 'Localité' }}</p>
+                        <h3>{{ room.name }}</h3>
+                        <p class="muted" style="margin: 6px 0; font-size: 0.9rem;">👥 {{ room.capacity }} personne{{ room.capacity > 1 ? 's' : '' }}</p>
+                    </div>
+                    <footer class="card__footer">
+                        <div>
+                            <p class="muted" style="margin: 0 0 4px; font-size: 0.85rem;">Par nuit</p>
+                            <span class="price">{{ room.price|number_format(0, ',', ' ') }} DH</span>
+                        </div>
+                        <div class="card__actions">
+                            <a class="btn ghost" href="{{ path('rooms_show', {'id': room.id}) }}">Détails</a>
+                            {% if is_granted('ROLE_USER') %}
+                                <a class="btn btn--accent" href="{{ path('reservation_new', {'roomId': room.id}) }}">Réserver</a>
+                            {% else %}
+                                <a class="btn btn--accent" href="{{ path('app_login') }}">Connexion</a>
+                            {% endif %}
+                        </div>
+                    </footer>
+                </article>
+            {% else %}
+                <p class="muted" style="grid-column: 1 / -1; text-align: center; padding: 40px 0;">Aucune propriété publiée pour le moment.</p>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a class="btn" href="{{ path('rooms_list') }}" style="padding: 12px 24px; font-size: 1rem;">Voir toutes les propriétés →</a>
+        </div>
+    </section>
+{% endblock %}

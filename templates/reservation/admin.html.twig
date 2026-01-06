@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des réservations{% endblock %}
+
+{% block body %}
+<section class="panel">
+    <header class="panel__header">
+        <div>
+            <p class="eyebrow">Administration</p>
+            <h1>Gestion des réservations</h1>
+            <p class="muted">Confirmez ou annulez les réservations en attente. Clients acceptés trouvent leurs réservations confirmées dans « Mes réservations ».</p>
+        </div>
+    </header>
+
+    {% if reservations|length > 0 %}
+        <div class="admin-list">
+            {% for reservation in reservations %}
+                <article class="admin-card">
+                    <header class="admin-card__header">
+                        <div>
+                            <h3>{{ reservation.room.name }}</h3>
+                            <p class="muted">Client : {{ reservation.user.email }}</p>
+                        </div>
+                        <span class="pill pill--{{ reservation.status == 'confirmed' ? 'success' : (reservation.status == 'cancelled' ? 'error' : 'warning') }}">
+                            {{ reservation.status == 'confirmed' ? 'Confirmée' : (reservation.status == 'cancelled' ? 'Annulée' : 'En attente') }}
+                        </span>
+                    </header>
+
+                    <div class="admin-card__info">
+                        <div>
+                            <p class="muted">Dates</p>
+                            <p>{{ reservation.startDate|date('d/m/Y') }} → {{ reservation.endDate|date('d/m/Y') }}</p>
+                        </div>
+                        <div>
+                            <p class="muted">Total</p>
+                            <p class="price">{{ reservation.totalPrice }} DH</p>
+                        </div>
+                        <div>
+                            <p class="muted">Créée</p>
+                            <p>{{ reservation.createdAT|date('d/m/Y H:i') }}</p>
+                        </div>
+                    </div>
+
+                    {% if reservation.status == 'pending' %}
+                        <div class="admin-card__actions">
+                            <form method="post" action="{{ path('reservation_status', {'id': reservation.id}) }}" style="display:inline;">
+                                <input type="hidden" name="status" value="confirmed">
+                                <button type="submit" class="btn btn--accent">Confirmer</button>
+                            </form>
+                            <form method="post" action="{{ path('reservation_status', {'id': reservation.id}) }}" style="display:inline;">
+                                <input type="hidden" name="status" value="cancelled">
+                                <button type="submit" class="btn btn--outline" onclick="return confirm('Annuler cette réservation ?')">Rejeter</button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <div class="admin-card__status">
+                            <p class="muted">Statut : <strong>{{ reservation.status == 'confirmed' ? 'Confirmée' : 'Annulée' }}</strong></p>
+                        </div>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">Aucune réservation pour le moment.</p>
+    {% endif %}
+</section>
+
+<style>
+    .admin-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .admin-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-card__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .admin-card__header h3 {
+        margin: 4px 0;
+    }
+
+    .admin-card__info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
+    }
+
+    .admin-card__info p {
+        margin: 0;
+    }
+
+    .admin-card__actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .admin-card__status {
+        padding: 10px;
+        background: var(--bg);
+        border-radius: 8px;
+    }
+
+    .pill--success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .pill--error {
+        background: #fee2e2;
+        color: #7f1d1d;
+    }
+
+    .pill--warning {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .btn--outline {
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ProjetBooking - Réservez vos vacances{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        }
+        .section__header h1, .section__header h2 {
+            margin: 0;
+        }
+        .detail {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+            align-items: start;
+        }
+        .detail__main { grid-column: 1; }
+        .detail__side { grid-column: 2; position: sticky; top: 80px; }
+        @media (max-width: 1024px) {
+            .detail {
+                grid-template-columns: 1fr;
+            }
+            .detail__side {
+                grid-column: 1;
+                position: static;
+            }
+        }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <a href="{{ path('app_landingpage') }}">🏠 ProjetBooking</a>
+        </div>
+        <nav class="nav-links">
+            <a href="{{ path('app_landingpage') }}">Accueil</a>
+            <a href="{{ path('rooms_list') }}">Propriétés</a>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('rooms_new') }}">Ajouter</a>
+                <a href="{{ path('reservation_admin') }}">Gestion</a>
+            {% elseif app.user %}
+                <a href="{{ path('reservation_mine') }}">Mes réservations</a>
+            {% endif %}
+        </nav>
+        <div class="session">
+            {% if app.user %}
+                <span class="chip">{{ app.user.email }}</span>
+                <a class="btn ghost" href="{{ path('app_logout') }}">Déconnexion</a>
+            {% else %}
+                <a class="btn ghost" href="{{ path('app_register') }}">Inscription</a>
+                <a class="btn" href="{{ path('app_login') }}">Connexion</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="page">
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="flash flash-{{ label }}">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p style="font-weight: 600; font-size: 1.1rem; margin: 0 0 8px;">ProjetBooking</p>
+        <p class="muted">La plateforme de réservation de propriétés de confiance.</p>
+        <p class="muted" style="font-size: 0.9rem; margin-top: 16px;">© 2026 ProjetBooking. Tous droits réservés.</p>
+    </footer>
+
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

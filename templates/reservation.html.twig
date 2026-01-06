@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation - Nestivo</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <style>
+        .reservation-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .submit-btn {
+            background: #ff5361;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <nav id="navBar" class="navbar-white">
+        <img src="{{ asset('Projet/images/logo2.png') }}" class="logo">
+        <ul class="nav-links"> 
+            <li><a href="{{ path('app_landingpage') }}">Home</a></li> 
+            <li><a href="{{ path('app_hotel_detail', {'id': hotel_id}) }}">Back to Hotel</a></li>
+        </ul>
+    </nav>
+    
+    <div class="reservation-container">
+        <h1 style="text-align: center; color: #333; margin-bottom: 30px;">Make a Reservation</h1>
+        
+        <form method="POST" action="{{ path('app_reservation', {'id': hotel_id}) }}">
+            <div class="form-group">
+                <label for="nom">Last Name:</label>
+                <input type="text" id="nom" name="nom" required placeholder="Your last name">
+            </div>
+            
+            <div class="form-group">
+                <label for="prenom">First Name:</label>
+                <input type="text" id="prenom" name="prenom" required placeholder="Your first name">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required placeholder="your@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="checkin">Check-in Date:</label>
+                <input type="date" id="checkin" name="checkin" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="checkout">Check-out Date:</label>
+                <input type="date" id="checkout" name="checkout" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="guests">Number of Guests:</label>
+                <input type="number" id="guests" name="guests" min="1" max="10" value="1" required>
+            </div>
+            
+            <div style="text-align: center;">
+                <button type="submit" class="submit-btn">Confirm Reservation</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

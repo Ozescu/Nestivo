@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réserver {{ room.name }}{% endblock %}
+
+{% block body %}
+<section class="panel">
+    <header class="panel__header">
+        <div>
+            <p class="eyebrow">Réservation</p>
+            <h1>{{ room.name }}</h1>
+            <p class="muted">{{ room.price }} DH / nuit · Capacité {{ room.capacity }}</p>
+        </div>
+    </header>
+
+    <form method="post" class="form-grid">
+        <div class="form-row">
+            <div class="form-field">
+                <label for="startDate">Arrivée</label>
+                <input type="date" id="startDate" name="startDate" required>
+            </div>
+            <div class="form-field">
+                <label for="endDate">Départ</label>
+                <input type="date" id="endDate" name="endDate" required>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn ghost" href="{{ path('rooms_show', {'id': room.id}) }}">Annuler</a>
+            <button type="submit" class="btn">Confirmer la réservation</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

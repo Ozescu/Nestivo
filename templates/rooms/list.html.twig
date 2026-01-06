@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Propriétés - ProjetBooking{% endblock %}
+
+{% block body %}
+<section class="section">
+    <header class="section__header">
+        <div>
+            <h1 style="margin: 0; font-size: 2rem;">{{ heading|default('Nos propriétés') }}</h1>
+            <p class="muted" style="margin-top: 8px;">{{ subheading|default('Sélection exclusive de propriétés de qualité.') }}</p>
+        </div>
+        {% if is_granted('ROLE_ADMIN') %}
+            <a class="btn btn--accent" href="{{ path('rooms_new') }}">+ Ajouter</a>
+        {% endif %}
+    </header>
+
+    <div class="filter-bar">
+        <form method="get" class="filter-bar__form">
+            <div class="filter-field">
+                <label for="city">Localité</label>
+                <select id="city" name="city">
+                    <option value="">Toutes les localités</option>
+                    {% for city in cities|default([]) %}
+                        <option value="{{ city }}" {% if currentCity|default('') == city %}selected{% endif %}>{{ city|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="sort">Trier par</label>
+                <select id="sort" name="sort">
+                    <option value="newest" {% if currentSort|default('newest') == 'newest' %}selected{% endif %}>Plus récentes</option>
+                    <option value="price_asc" {% if currentSort == 'price_asc' %}selected{% endif %}>Prix croissant</option>
+                    <option value="price_desc" {% if currentSort == 'price_desc' %}selected{% endif %}>Prix décroissant</option>
+                    <option value="city" {% if currentSort == 'city' %}selected{% endif %}>Localité (A → Z)</option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button type="submit" class="btn">Appliquer filtres</button>
+                <a class="btn ghost" href="{{ path('rooms_list') }}">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="grid grid--modern">
+        {% for room in rooms %}
+            <article class="card card--modern">
+                <div class="card__media" style="background-image: url('{{ room.imagePath ? asset('images/' ~ room.imagePath) : 'https://images.unsplash.com/photo-1501117716987-c8e1ecb210af?auto=format&fit=crop&w=1200&q=80' }}');"></div>
+                <div class="card__body">
+                    <p class="eyebrow">{{ room.type|default('Propriété') }} • {{ room.city ? room.city|title : 'Localité' }}</p>
+                    <h3>{{ room.name }}</h3>
+                    <p class="muted" style="margin: 6px 0; font-size: 0.9rem;">👥 {{ room.capacity }} personne{{ room.capacity > 1 ? 's' : '' }}</p>
+                </div>
+                <footer class="card__footer">
+                    <div>
+                        <p class="muted" style="margin: 0 0 4px; font-size: 0.85rem;">Par nuit</p>
+                        <span class="price">{{ room.price|number_format(0, ',', ' ') }} DH</span>
+                    </div>
+                    <div class="card__actions">
+                        <a class="btn ghost" href="{{ path('rooms_show', {'id': room.id}) }}">Détails</a>
+                        {% if is_granted('ROLE_USER') %}
+                            <a class="btn btn--accent" href="{{ path('reservation_new', {'roomId': room.id}) }}">Réserver</a>
+                        {% else %}
+                            <a class="btn btn--accent" href="{{ path('app_login') }}">Connexion</a>
+                        {% endif %}
+                    </div>
+                </footer>
+            </article>
+        {% else %}
+            <p class="muted" style="grid-column: 1 / -1; text-align: center; padding: 40px 0; font-size: 1.1rem;">Aucune propriété ne correspond à votre recherche.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
